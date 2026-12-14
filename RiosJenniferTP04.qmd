@@ -1,0 +1,339 @@
+
+---
+title: "Transmisión intergeneracional del trauma: mecanismos y efectos sobre la salud mental de los descendientes"
+subtitle: "JYR Proyecto — Individual"
+author:
+  - name: "Jennifer Rios"
+    affiliations: "401237149"
+date: diciembre 2026
+date-format: long
+lang: es
+format:
+  docx:
+    reference-doc: Formato_TP4.docx
+    number-sections: true
+  typst:
+    fig-format: png
+    fig-dpi: 300
+    dev: ragg_png
+  html:
+    toc: true
+    toc-title: "Índice"
+    theme: united
+    css: uprrp-theme.css
+    embed-resources: true
+    number-sections: true
+bibliography: Referencias.bib
+csl: apa-clacso.csl
+---
+
+**SOCI 4186 — Tarea de Proyecto de Investigación Nº4: Análisis exploratorio de datos**
+
+# Análisis Exploratorio de Datos (AED)
+
+## Descripción de los datos
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(knitr)
+
+datos <- read_csv(
+  "matriz_trauma_actualizada.csv",
+  show_col_types = FALSE
+)
+
+glimpse(datos)
+```
+Los datos utilizados en esta investigación provienen de cinco fuentes académicas publicadas entre 2019 y 2026, seleccionadas por su pertinencia al estudio de la transmisión intergeneracional del trauma [@lee2019transgenerational; @moog2023intergenerational; @torresperez2026intergenerational; @kaufman2023transgenerational; @mangrum2025generational].
+
+La base de datos se construyó mediante la extracción y organización de información secundaria en una matriz documental denominada `matriz_trauma.csv`. Posteriormente, se incorporaron cuatro variables de codificación temática y se guardó la versión ampliada como `matriz_trauma_actualizada.csv`, utilizada para el presente análisis exploratorio. La unidad de análisis corresponde a cada investigación académica y no a los participantes individuales de los estudios.
+
+La matriz documental contiene cinco observaciones y doce variables, de las cuales ocho corresponden a la caracterización inicial de las investigaciones y cuatro a la codificación temática de los mecanismos de transmisión intergeneracional del trauma. Cuatro de las investigaciones son empíricas y una corresponde a una revisión de literatura. Los estudios presentan diferencias en sus tamaños de muestra, poblaciones, contextos geográficos y experiencias adversas examinadas.
+
+El propósito de esta organización es facilitar la comparación de las investigaciones e identificar patrones relacionados con los mecanismos de transmisión intergeneracional del trauma, reconociendo las diferencias metodológicas entre las fuentes seleccionadas.
+
+### Diccionario de variables
+
+| Variable | Tipo | Definición operacional |
+|---|---|---|
+| id_estudio | Nominal | Identificador de cada estudio. |
+| autor | Nominal | Apellido del autor principal. |
+| anio | Cuantitativa discreta | Año de publicación. |
+| muestra | Cuantitativa discreta | Tamaño de muestra reportado. |
+| unidad_muestra | Nominal | Unidad de muestreo del estudio. |
+| tipo_estudio | Nominal | Clasificación de la investigación. |
+| tipo_trauma | Nominal | Experiencia adversa examinada. |
+| contexto | Nominal | Contexto geográfico del estudio. |
+| psicologico | Categórica dicotómica | Identificación de la dimensión psicológica. |
+| familiar | Categórica dicotómica | Identificación de la dimensión familiar. |
+| social | Categórica dicotómica | Identificación de la dimensión social. |
+| biologico | Categórica dicotómica | Identificación de la dimensión biológica o epigenética. |
+
+Las cuatro variables de codificación temática utilizan los valores 1 (dimensión identificada), 0 (dimensión no identificada tras revisar la fuente) y NA (información pendiente de verificación).
+
+
+
+## Estadísticas descriptivas
+
+```{r}
+#| label: estadisticas-descriptivas
+
+summary(datos)
+
+datos |>
+  count(tipo_estudio) |>
+  mutate(porcentaje = n / sum(n) * 100) |>
+  kable(caption = "Distribución por tipo de investigación")
+
+datos |>
+  summarise(
+    Estudios_empiricos = sum(!is.na(muestra)),
+    Minimo = min(muestra, na.rm = TRUE),
+    Maximo = max(muestra, na.rm = TRUE),
+    Media = mean(muestra, na.rm = TRUE),
+    Mediana = median(muestra, na.rm = TRUE),
+    Desviacion_estandar = round(sd(muestra, na.rm = TRUE), 2)
+  ) |>
+  kable(caption = "Estadísticas descriptivas de los tamaños de muestra")
+```
+
+
+El análisis descriptivo de las cinco fuentes académicas seleccionadas revela que el 80 % corresponde a investigaciones empíricas, mientras que el 20 % corresponde a una revisión de literatura.
+
+Esta distribución permite integrar resultados empíricos con aportaciones teóricas sobre la transmisión intergeneracional del trauma. Sin embargo, las diferencias entre los diseños metodológicos, las poblaciones y los instrumentos de medición limitan la comparación estadística directa entre los estudios.
+
+Estos porcentajes describen exclusivamente la composición de la matriz documental y no representan la prevalencia del trauma en una población determinada.
+
+En cuanto a los tamaños de muestra registrados en las investigaciones empíricas, se obtuvo una media de 1,117.5 y una mediana de 63.5, con valores que oscilan entre 6 y 4,337 unidades de muestreo. La diferencia considerable entre la media y la mediana refleja la influencia del tamaño de muestra de Moog et al. (2023). En este contexto, la mediana constituye una medida descriptiva menos sensible al valor extremo. No obstante, estas estadísticas describen las características metodológicas de las investigaciones seleccionadas y no una población homogénea, debido a las diferencias entre sus unidades de muestreo. Los resultados permanecen sujetos a la verificación de los datos extraídos de las fuentes originales.
+
+## Visualizaciones 
+```{r}
+#| label: visualizaciones
+#| fig-cap: "Distribución de las investigaciones según su tipo."
+
+datos |>
+  count(tipo_estudio) |>
+  ggplot(aes(x = tipo_estudio, y = n, fill = tipo_estudio)) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = n), vjust = -0.5) +
+  scale_fill_manual(values = c("#C47798", "#E9B9CF")) +
+  scale_y_continuous(breaks = 0:5, limits = c(0, 5)) +
+  labs(
+    title = "Distribución de las investigaciones",
+    subtitle = "JYR Proyecto",
+    x = "Tipo de investigación",
+    y = "Cantidad de estudios",
+    caption = "Fuente: elaboración propia."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+
+### Comparación de los tamaños de muestra
+
+```{r}
+#| label: fig-muestras
+#| fig-cap: "Tamaños de muestra de las cinco investigaciones seleccionadas."
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(datos, aes(x = reorder(autor, muestra),
+                  y = muestra, fill = autor)) +
+  geom_col(width = 0.6, na.rm = TRUE) +
+geom_text(
+  data = filter(datos, !is.na(muestra)),
+  aes(label = muestra),
+  hjust = -0.2
+) +
+geom_label(
+  data = filter(datos, is.na(muestra)),
+  aes(y = 1, label = "NA - No aplica"),
+  fill = "#EBCB83",
+  color = "#493C20",
+  hjust = 0
+) +
+  scale_y_log10(
+    expand = expansion(mult = c(0, 0.3))
+  ) +
+  scale_fill_manual(values = c(
+    "Lee" = "#E9A3BC",
+    "Mangrum" = "#B6A0D8",
+    "Moog" = "#92B8D8",
+    "Torres-Pérez" = "#9CC9B0",
+    "Kaufman" = "#EBCB83"
+  )) +
+  coord_flip() +
+  labs(
+    title = "Tamaños de muestra por investigación",
+    subtitle = "JYR Proyecto",
+    x = "Autor",
+    y = "Tamaño de muestra (escala logarítmica)",
+    caption = "Fuente: elaboración propia. NA = No aplica."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+La comparación de los tamaños de muestra de las cinco investigaciones seleccionadas evidencia una considerable heterogeneidad metodológica. Moog et al. presentan la muestra más extensa, con 4,337 díadas madre-hijo, mientras que Lee et al. presentan la más reducida, con seis descendientes.
+
+Se utilizó una escala logarítmica para facilitar la representación visual de estas diferencias. Kaufman et al. se mantiene dentro de la visualización con el valor NA (no aplica), debido a que corresponde a una revisión de literatura sin una muestra propia de participantes.
+
+Se conservaron las cinco referencias académicas para garantizar la integridad de la matriz documental y reconocer las aportaciones tanto empíricas como teóricas. Las diferencias entre los diseños metodológicos y las unidades de muestreo impiden combinar los resultados como si pertenecieran a una misma población.
+
+## Relaciones entre variables 
+Debido a la naturaleza documental de los datos recopilados, el análisis de las relaciones entre variables se realizará mediante una comparación temática de las cinco investigaciones seleccionadas.
+
+Se considerarán cuatro dimensiones principales de la transmisión intergeneracional del trauma: psicológica, familiar, social y biológica o epigenética. Estas dimensiones permitirán identificar coincidencias y diferencias entre las investigaciones.
+
+No se realizarán correlaciones estadísticas ni pruebas de significación debido al número reducido de observaciones, la heterogeneidad metodológica y las diferencias entre las unidades de muestreo.
+
+### Codificación de los mecanismos de transmisión
+
+```{r}
+#| label: codificacion-tematica
+
+datos |>
+  select(autor, psicologico, familiar, social, biologico) |>
+  kable()
+```
+
+La codificación temática utiliza el valor 1 para identificar las dimensiones abordadas en las investigaciones, ya sea mediante resultados empíricos o discusiones teóricas. El valor 0 corresponde a una dimensión no identificada después de revisar la fuente, mientras que NA representa información pendiente de verificación. La identificación de una dimensión no implica necesariamente que el mecanismo de transmisión haya sido medido directamente o demostrado causalmente.
+
+### Visualización de los mecanismos de transmisión
+
+```{r}
+#| label: fig-mecanismos
+#| fig-cap: "Comparación temática de los mecanismos de transmisión intergeneracional."
+#| fig-width: 8
+#| fig-height: 5
+
+datos |>
+  pivot_longer(
+    cols = c(psicologico, familiar, social, biologico),
+    names_to = "mecanismo",
+    values_to = "codigo"
+  ) |>
+  mutate(
+    estado = case_when(
+      codigo == 1 ~ "Identificado",
+      codigo == 0 ~ "No identificado",
+      TRUE ~ "Pendiente de verificar"
+    )
+  ) |>
+  ggplot(aes(x = mecanismo, y = autor, fill = estado)) +
+  geom_tile(color = "white", linewidth = 1.5) +
+  geom_text(aes(label = ifelse(is.na(codigo), "NA", codigo))) +
+  scale_fill_manual(values = c(
+    "Identificado" = "#9CC9B0",
+    "No identificado" = "#E9A3BC",
+    "Pendiente de verificar" = "#EBCB83"
+  )) +
+  labs(
+    title = "Mecanismos de transmisión intergeneracional",
+    subtitle = "JYR Proyecto",
+    x = "Mecanismo",
+    y = "Autor",
+    fill = "Codificación",
+    caption = "Fuente: elaboración propia."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+La gráfica de calor permite visualizar las coincidencias y diferencias temáticas entre las cinco investigaciones seleccionadas. Según la codificación preliminar, la dimensión psicológica aparece en las cinco investigaciones, mientras que las dimensiones familiar, social y biológica se han identificado en tres estudios cada una.
+
+Estos resultados preliminares permiten reconocer el carácter multidimensional de la transmisión intergeneracional del trauma. Los mecanismos psicológicos, familiares, sociales y biológicos no necesariamente operan de manera independiente, sino que pueden interactuar entre sí.
+
+Los valores identificados como NA representan información pendiente de verificar y no deben interpretarse como ausencia del mecanismo. Asimismo, la identificación de una dimensión temática no implica necesariamente que se haya demostrado una relación causal.
+
+## Valores atípicos y datos faltantes
+```{r}
+#| label: valores-atipicos
+
+datos |>
+  summarise(across(everything(), ~ sum(is.na(.)))) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "Variable",
+    values_to = "Valores_NA"
+  ) |>
+  kable(caption = "Valores faltantes por variable")
+
+sum(is.na(datos))
+```
+El análisis exploratorio permitió identificar ocho valores NA en la matriz documental, compuesta por cinco observaciones y doce variables. Estos representan el 13.33 % de las 60 celdas que conforman la base de datos.
+
+Los valores NA se clasifican en tres situaciones:
+
+- **Datos no aplicables:** Kaufman et al. (2023) corresponde a una revisión de literatura, por lo que no presenta un tamaño de muestra propio.
+- **Información contextual pendiente:** el contexto geográfico de Mangrum (2025) todavía requiere verificación.
+- **Codificación temática pendiente:** seis valores corresponden a mecanismos familiares, sociales y biológicos cuya clasificación requiere una revisión adicional de las fuentes.
+
+En cuanto a los valores atípicos, la investigación de Moog et al. (2023) presenta un tamaño de muestra considerablemente superior al de las demás investigaciones, con 4,337 díadas madre-hijo. Esta diferencia no constituye un error de registro, sino que responde a las características metodológicas del estudio.
+
+Se decidió conservar este valor extremo y utilizar una escala logarítmica para facilitar su representación gráfica. Tampoco se eliminarán las observaciones con valores NA ni se sustituirán estos por ceros, debido a que dicha transformación podría distorsionar la interpretación de los resultados.
+
+Se conservarán las cinco investigaciones en la matriz documental, respetando sus diferencias metodológicas y reconociendo las limitaciones de la información disponible.
+
+## Resumen y conclusiones iniciales
+El análisis exploratorio de datos del JYR Proyecto permitió organizar y comparar cinco investigaciones académicas publicadas entre 2019 y 2026, relacionadas con la transmisión intergeneracional del trauma y sus posibles efectos sobre la salud mental de los descendientes.
+
+La matriz documental está compuesta por cinco observaciones y doce variables. El 80 % de las fuentes corresponde a investigaciones empíricas, mientras que el 20 % corresponde a una revisión de literatura. Esta diversidad permite incorporar tanto aportaciones teóricas como resultados empíricos.
+
+La codificación temática preliminar permitió identificar la dimensión psicológica en las cinco investigaciones (100 %), mientras que las dimensiones familiar, social y biológica se identificaron en tres investigaciones cada una (60 %). Estos resultados sugieren que la transmisión intergeneracional del trauma constituye un fenómeno multidimensional que no debe explicarse exclusivamente desde una perspectiva psicológica o biológica.
+
+Asimismo, se identificaron diferencias considerables en los tamaños de muestra, las unidades de análisis y los contextos de las investigaciones. Estas diferencias limitan la posibilidad de establecer comparaciones estadísticas directas y generalizar los resultados a una población específica.
+
+Desde una perspectiva sociológica, resulta pertinente examinar cómo las experiencias traumáticas pueden relacionarse con las dinámicas familiares, las condiciones sociales, las desigualdades estructurales y los contextos históricos en los que se desarrollan las generaciones posteriores.
+
+En conclusión, los hallazgos preliminares orientan la investigación hacia una comprensión integral de la transmisión intergeneracional del trauma. Sin embargo, será necesario completar la verificación de la codificación temática y profundizar en las limitaciones metodológicas de cada estudio antes de formular conclusiones definitivas sobre los mecanismos de transmisión y sus efectos en la salud mental de los descendientes.
+
+# Metodología
+La investigación se desarrolló mediante un enfoque documental, exploratorio y predominantemente inductivo, utilizando datos secundarios procedentes de cinco investigaciones académicas sobre la transmisión intergeneracional del trauma.
+
+Para la organización, el procesamiento y el análisis de los datos se utilizó el lenguaje de programación R mediante el entorno de desarrollo RStudio y el sistema de publicación científica Quarto.
+
+Las principales herramientas utilizadas fueron:
+
+- **readr:** importación y almacenamiento de los datos en formato CSV.
+- **dplyr:** organización, transformación, clasificación y cálculo de frecuencias y proporciones.
+- **tidyr:** reorganización de la matriz documental para facilitar la comparación temática.
+- **ggplot2:** elaboración de gráficos de barras y una gráfica de calor (*heatmap*).
+- **knitr:** presentación de tablas dentro del documento académico.
+- **Quarto:** integración del código, los resultados, las visualizaciones y la interpretación escrita en un documento reproducible.
+
+La matriz documental comenzó con ocho variables y posteriormente se incorporaron cuatro variables adicionales correspondientes a las dimensiones psicológica, familiar, social y biológica de la transmisión intergeneracional del trauma.
+
+Para la codificación temática preliminar se utilizaron los siguientes criterios:
+
+- **1:** dimensión temática identificada en la investigación.
+- **0:** dimensión temática no identificada después de revisar la fuente.
+- **NA:** información pendiente de verificar o no aplicable, según la variable.
+
+Se conservaron las cinco investigaciones, incluyendo aquellas que presentan valores NA. No se realizaron imputaciones de datos ni se eliminaron observaciones por sus diferencias metodológicas.
+
+El análisis se limitó a procedimientos descriptivos y comparaciones temáticas. No se realizaron pruebas de significación estadística, correlaciones ni modelos de regresión, debido al número reducido de observaciones y a la heterogeneidad de las investigaciones seleccionadas.
+
+Esta metodología permite identificar patrones preliminares, reconocer las limitaciones de la evidencia disponible y orientar las próximas etapas del proyecto de investigación.
+
+
+---
+
+# Declaración de uso de MEL {.unnumbered}
+
+**Herramienta utilizada:** ChatGPT (OpenAI).
+
+**Propósito:** Se utilizó como herramienta de apoyo en la organización de la matriz documental, la identificación y corrección de errores de código, el manejo de valores faltantes, la elaboración de tablas y visualizaciones mediante ggplot2, la codificación temática preliminar y la organización y redacción de las secciones del documento en Quarto.
+
+**Evaluación crítica:** Ejecuté los bloques de código en RStudio y examiné los resultados obtenidos. Mantuve las funciones de programación que permitieron organizar, transformar y visualizar los datos. Modifiqué la presentación de las gráficas, los colores, las etiquetas y el tratamiento de los valores NA. Decidí conservar las cinco referencias académicas dentro de la matriz documental, incluyendo aquellas con información no aplicable o pendiente de verificación. La codificación temática y las interpretaciones preliminares requieren una revisión adicional mediante la consulta de las investigaciones originales.
+
+**Archivos y secciones impactadas:** `RiosJenniferTP04.qmd`, matriz documental del JYR Proyecto, diccionario de variables, estadísticas descriptivas, visualizaciones, relaciones entre variables, valores atípicos y datos faltantes, resumen y conclusiones iniciales, y metodología.
+
+---
+
+::: {#refs}
+:::
