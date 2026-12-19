@@ -1,0 +1,662 @@
+
+---
+title: "Transmisión intergeneracional del trauma: mecanismos y efectos sobre la salud mental de los descendientes"
+subtitle: "JYR Proyecto — Artículo final de investigación"
+author:
+  - name: "Jennifer Rios"
+    affiliations: "401237149"
+date: "2026-12-18"
+date-format: long
+lang: es
+format:
+  docx:
+    reference-doc: Formato_TP4.docx
+    number-sections: true
+  typst:
+    fig-format: png
+    fig-dpi: 300
+    dev: ragg_png
+  html:
+    toc: true
+    toc-title: "Índice"
+    theme: united
+    css: uprrp-theme.css
+    embed-resources: true
+    number-sections: true
+execute:
+  echo: false
+  warning: false
+  message: false
+bibliography: Referencias.bib
+csl: apa-clacso.csl
+---
+
+**Universidad de Puerto Rico — Recinto de Río Piedras**
+
+**SOCI 4186-002 — Investigación con computadora**
+
+**Profesor: Rashid C. J. Marcano Rivera**
+
+Tarea de Proyecto n.º 6 — Artículo final de investigación
+
+# Resumen {.unnumbered}
+
+Esta investigación examina los mecanismos mediante los cuales el trauma puede transmitirse de una generación a otra y sus posibles efectos sobre la salud mental de los descendientes. El interés investigativo surgió del estudio de los descendientes de las mujeres conocidas como *comfort women*, víctimas de la esclavitud sexual militar durante la Segunda Guerra Mundial, y posteriormente se amplió hacia el análisis de las experiencias adversas y sus consecuencias intergeneracionales.
+
+Se empleó una metodología documental, exploratoria y predominantemente inductiva, mediante la construcción de una matriz de cinco investigaciones académicas publicadas entre 2019 y 2026. Los datos se organizaron y analizaron utilizando RStudio y Quarto, considerando cuatro dimensiones: psicológica, familiar, social y biológica.
+
+La codificación preliminar permitió identificar la dimensión psicológica en cinco de cinco investigaciones, mientras que las dimensiones familiar, social y biológica se identificaron en tres estudios cada una. Estos conteos representan frecuencias documentales y no estimaciones de prevalencia ni relaciones causales.
+
+Desde una perspectiva sociológica, se propone examinar la transmisión del trauma en relación con las condiciones estructurales de adversidad, el esfuerzo invisible de la crianza, las expectativas sociales y la disponibilidad de recursos para sostener el bienestar de las futuras generaciones.
+
+**Palabras clave:** trauma intergeneracional, adversidad, salud mental, reproducción social, crianza, Puerto Rico.
+
+# Introducción
+
+## Origen y evolución del problema de investigación
+
+El interés inicial de esta investigación surgió durante el aprendizaje de las herramientas computacionales del curso SOCI 4186. Particularmente, durante la semana en que trabajábamos con archivos CSV, encontré una representación gráfica relacionada con una investigación sobre los descendientes de las mujeres conocidas como *comfort women* [@lee2019transgenerational].
+
+Este hallazgo despertó mi curiosidad acerca de lo que había ocurrido con los descendientes de estas mujeres después de la Segunda Guerra Mundial. Me interesó cuestionar qué sucede con las personas una vez que las instituciones consideran cumplida la función que les han impuesto dentro de la sociedad.
+
+Mientras que las contribuciones y los sacrificios de quienes participaron en la guerra suelen reconocerse desde una perspectiva militar, las experiencias de estas mujeres también formaron parte de las condiciones bajo las cuales se sostuvo el conflicto, aunque desde una posición de coerción, violencia y desigualdad.
+
+La conclusión de un conflicto histórico no necesariamente implica la desaparición de sus consecuencias. Esta observación me llevó a cuestionar si las experiencias adversas de una generación podían continuar manifestándose en la salud mental, las relaciones familiares y las condiciones de vida de sus descendientes.
+
+El concepto de adversidad adquirió una importancia central en la evolución de la investigación. El proyecto dejó de concentrarse exclusivamente en un acontecimiento histórico particular y se amplió hacia la identificación de los mecanismos mediante los cuales las consecuencias del trauma pueden trascender generaciones.
+
+## Planteamiento del problema
+
+La transmisión intergeneracional del trauma constituye un fenómeno complejo en el que pueden intervenir factores psicológicos, familiares, sociales y biológicos. Su estudio requiere considerar tanto las experiencias individuales como las condiciones históricas e institucionales en las que estas se producen.
+
+Desde una perspectiva sociológica, resulta insuficiente examinar las consecuencias del trauma exclusivamente como una responsabilidad individual. También es necesario considerar las condiciones de adversidad que enfrenta una familia, los recursos disponibles para atenderlas y las expectativas que la sociedad deposita sobre las personas responsables de la crianza.
+
+Esta problemática adquiere relevancia en Puerto Rico, donde el estudio de las experiencias maternas de negligencia y su relación con el vínculo materno-infantil permite contextualizar localmente la discusión sobre la transmisión intergeneracional de experiencias adversas [@torresperez2026intergenerational].
+
+## Pregunta de investigación
+
+¿A través de qué mecanismos se transmite el trauma de una generación a la siguiente y qué efectos produce en la salud mental de los descendientes?
+
+## Objetivo general
+
+Examinar los mecanismos psicológicos, familiares, sociales y biológicos asociados con la transmisión intergeneracional del trauma y sus posibles efectos sobre la salud mental de los descendientes mediante el análisis exploratorio de fuentes documentales.
+
+## Objetivos específicos
+
+- Identificar las principales dimensiones de la transmisión intergeneracional del trauma abordadas en la literatura académica seleccionada.
+- Organizar y comparar las características metodológicas de las investigaciones mediante herramientas computacionales.
+- Examinar las coincidencias, diferencias y limitaciones de la evidencia documental disponible.
+- Desarrollar una interpretación sociológica que considere las condiciones estructurales de adversidad, las responsabilidades familiares y el bienestar de las futuras generaciones.
+- Contextualizar la discusión mediante las aportaciones de investigaciones realizadas en Puerto Rico.
+
+## Relevancia sociológica de la investigación
+
+La importancia de esta investigación no se limita a comprender cómo las experiencias traumáticas pueden afectar a los descendientes. También permite cuestionar las condiciones sociales que contribuyen a la reproducción de la adversidad.
+
+Me interesa examinar la contradicción que existe entre las expectativas que depositamos sobre los padres, madres y cuidadores, a quienes exigimos criar generaciones capaces de construir un mundo mejor, y los recursos que les proporcionamos para asumir dicha responsabilidad.
+
+En nuestra época informática, la creciente visibilidad de las experiencias familiares permite formular nuevas interrogantes acerca de la normalización del sufrimiento, el trabajo invisible de los cuidados y las expectativas reproductivas de las generaciones actuales.
+
+Estas interrogantes amplían la relevancia sociológica del proyecto y orientan la discusión hacia la responsabilidad colectiva de construir condiciones que favorezcan el bienestar de las generaciones presentes y futuras.
+
+# Marco teórico
+
+## Trauma intergeneracional y experiencias adversas
+
+La transmisión intergeneracional del trauma se refiere a la posibilidad de que las consecuencias de experiencias traumáticas vividas por una generación repercutan en el bienestar de las generaciones posteriores, incluso cuando estas no hayan experimentado directamente el acontecimiento original.
+
+El concepto de adversidad permite ampliar esta discusión más allá de acontecimientos históricos específicos, incorporando experiencias como la violencia, el maltrato infantil, la negligencia parental y la discriminación estructural.
+
+Para esta investigación se establecieron cuatro dimensiones analíticas: psicológica, familiar, social y biológica. Estas dimensiones no constituyen categorías necesariamente independientes, sino diferentes maneras de aproximarse a un fenómeno complejo.
+
+## Dimensión psicológica
+
+La dimensión psicológica comprende las posibles consecuencias emocionales, conductuales y psiquiátricas asociadas con las experiencias traumáticas de generaciones anteriores.
+
+La investigación de @lee2019transgenerational constituye el punto de partida de este proyecto, al examinar la salud mental de los descendientes de las antiguas *comfort women*. Su aportación permite considerar la continuidad de las consecuencias psicológicas de la violencia histórica más allá de quienes la experimentaron directamente.
+
+Por su parte, @moog2023intergenerational examinan la relación entre las experiencias maternas de maltrato durante la infancia y diferentes resultados de salud en sus descendientes.
+
+Estas investigaciones permiten cuestionar hasta qué punto las consecuencias de la adversidad pueden trascender la experiencia individual, sin asumir que todos los descendientes de personas traumatizadas necesariamente desarrollarán problemas de salud mental.
+
+## Dimensión familiar
+
+La dimensión familiar considera las relaciones afectivas, las dinámicas de crianza, los vínculos parentales y las experiencias previas de quienes asumen responsabilidades de cuidado.
+
+La investigación de @torresperez2026intergenerational permite examinar la relación entre las experiencias maternas de negligencia durante la infancia y el vínculo materno-infantil durante el periodo posparto.
+
+Asimismo, el trabajo de @mangrum2025generational aborda la transmisión generacional del trauma desde las dinámicas familiares y su relación con el desarrollo emocional y conductual.
+
+Desde esta dimensión, resulta importante reconocer que los padres y cuidadores también poseen historias personales de adversidad. Sus experiencias anteriores pueden constituir un elemento relevante para comprender las relaciones que establecen con las generaciones posteriores.
+
+Sin embargo, reconocer estas posibles asociaciones no implica responsabilizar exclusivamente a las familias por la continuidad del trauma. También es necesario considerar los recursos y las condiciones sociales bajo las cuales ejercen sus responsabilidades.
+
+## Dimensión social
+
+La dimensión social permite situar las experiencias traumáticas dentro de sus respectivos contextos históricos, políticos, económicos e institucionales.
+
+La revisión de @kaufman2023transgenerational aborda la transmisión intergeneracional en relación con el racismo sistémico en Estados Unidos. Esta perspectiva permite examinar cómo determinadas condiciones de desigualdad pueden mantenerse a través de generaciones.
+
+El caso histórico de las *comfort women* también permite formular interrogantes sociológicas acerca de las consecuencias de la violencia institucional y las responsabilidades de la sociedad hacia las personas sometidas a condiciones extremas de adversidad.
+
+Desde esta perspectiva, la transmisión del trauma no se limita a lo que ocurre dentro del hogar. También interesa comprender cómo las instituciones y las estructuras sociales pueden reproducir las condiciones que originan o prolongan el sufrimiento.
+
+La dimensión social constituye, por tanto, un elemento central para distinguir entre la responsabilidad individual y la responsabilidad colectiva frente al bienestar de las futuras generaciones.
+
+## Dimensión biológica y epigenética
+
+La dimensión biológica comprende las posibles relaciones entre las experiencias adversas, las respuestas fisiológicas al estrés y los procesos biológicos que podrían intervenir en la transmisión intergeneracional.
+
+La revisión de @kaufman2023transgenerational permite considerar las hipótesis relacionadas con la herencia transgeneracional y los posibles mecanismos epigenéticos asociados con experiencias adversas.
+
+No obstante, es necesario distinguir entre la discusión teórica de estos mecanismos y su demostración empírica. La identificación de una dimensión biológica en una publicación no significa necesariamente que se hayan realizado mediciones genéticas o epigenéticas.
+
+Tampoco debe interpretarse la transmisión intergeneracional como un destino biológico inevitable. Las condiciones ambientales, familiares y sociales pueden intervenir en las trayectorias del desarrollo en las personas.
+
+## Puerto Rico Como Contexto de Investigación
+
+El estudio de @torresperez2026intergenerational adquiere especial relevancia para este proyecto por su vinculación con el contexto puertorriqueño.
+
+Su investigación sobre las experiencias maternas de negligencia y el vínculo materno-infantil permite acercar la discusión sobre el trauma intergeneracional a las realidades familiares de Puerto Rico.
+
+Esta aportación resulta particularmente importante porque permite dirigir la atención hacia las experiencias de quienes asumen las responsabilidades de crianza, en lugar de concentrar el análisis exclusivamente en sus descendientes.
+
+En Puerto Rico, considero pertinente cuestionar la romantización de la figura de la mujer guerrera, cuya fortaleza frente a la adversidad puede celebrarse sin necesariamente examinar las condiciones sociales que hacen necesario su sacrificio.
+
+Esta reflexión también puede ampliarse hacia los padres y cuidadores en general, reconociendo el esfuerzo invisible que implica sostener el bienestar de otra generación.
+
+El estudio de Torres-Pérez et al. ofrece un anclaje local para esta discusión, aunque sus resultados sobre el vínculo materno-infantil no deben interpretarse como diagnósticos clínicos de los descendientes ni como evidencia representativa de toda la población puertorriqueña.
+
+## Integración de las cuatro dimensiones
+
+La organización de la literatura mediante estas cuatro dimensiones permite reconocer que la transmisión intergeneracional del trauma puede involucrar diferentes niveles de análisis.
+
+La perspectiva psicológica examina las consecuencias individuales; la familiar considera las relaciones de crianza y cuidado; la social incorpora las condiciones históricas y estructurales; y la biológica explora los posibles procesos fisiológicos y epigenéticos.
+
+La aportación sociológica de este proyecto consiste en integrar estas dimensiones sin reducir el fenómeno a una responsabilidad individual, reconociendo que las posibilidades de interrumpir ciclos de adversidad también dependen de las condiciones que ofrece la sociedad.
+
+# Metodología
+
+## Diseño de la investigación
+
+Esta investigación utiliza un diseño documental, exploratorio y predominantemente inductivo. La unidad de análisis corresponde a cada investigación académica seleccionada y no a los participantes individuales de los estudios originales.
+
+No se realizaron entrevistas, encuestas ni grupos focales. Se utilizaron fuentes secundarias para identificar coincidencias, diferencias y posibles mecanismos asociados con la transmisión intergeneracional del trauma.
+
+## Búsqueda y selección de fuentes
+
+La búsqueda inicial de literatura académica se realizó en septiembre de 2026, durante las primeras semanas del curso SOCI 4186, mediante Google Scholar. Los términos de búsqueda utilizados fueron "transgenerational trauma" y "transmission of trauma". Esta búsqueda coincidió con el aprendizaje de las herramientas computacionales para la organización y el análisis de datos mediante archivos CSV, lo cual influyó tanto en la selección de las fuentes como en la evolución de la pregunta de investigación.
+
+Durante la búsqueda encontré numerosas investigaciones de carácter etnográfico que recogían testimonios y experiencias de primera mano. Aunque estas aportaciones resultaban relevantes para comprender las experiencias individuales de adversidad, decidí orientar mi investigación hacia publicaciones que facilitaran la organización de información mediante herramientas computacionales.
+
+Me interesaron particularmente las investigaciones que presentaban datos numéricos, tablas, gráficas y resultados susceptibles de organizarse en una matriz documental.
+
+A partir de la búsqueda inicial, el concepto de adversidad adquirió mayor relevancia en la investigación. La revisión de las publicaciones permitió ampliar el interés hacia las experiencias adversas durante la infancia, la negligencia parental, las dinámicas familiares y las posibles consecuencias psicológicas, sociales y biológicas sobre las generaciones posteriores.
+
+La selección de las cinco fuentes respondió a su pertinencia para la pregunta de investigación y a la posibilidad de identificar información comparable, aun cuando sus diseños metodológicos y unidades de muestreo fueran diferentes.
+
+## Criterios de inclusión
+
+Los criterios que orientaron la selección de las fuentes fueron los siguientes:
+
+- Pertinencia respecto a la transmisión intergeneracional del trauma.
+- Relación con experiencias adversas y sus posibles consecuencias sobre las generaciones posteriores.
+- Disponibilidad de información metodológica, resultados, datos numéricos o aportaciones teóricas relevantes.
+- Posibilidad de identificar alguna de las cuatro dimensiones analíticas propuestas.
+- Diversidad de contextos históricos, familiares y sociales.
+- Inclusión de una investigación vinculada con Puerto Rico.
+
+Aunque se priorizaron investigaciones empíricas, también se incorporó una revisión de literatura por su aportación conceptual al análisis del racismo sistémico y los posibles mecanismos de transmisión intergeneracional.
+
+La selección fue intencional y no probabilística. Por consiguiente, las cinco fuentes no constituyen una muestra representativa de toda la literatura académica disponible ni corresponden a una revisión sistemática.
+
+## Incorporación de fuentes complementarias
+
+Durante la elaboración del artículo final se incorporaron fuentes complementarias con el propósito de ampliar la interpretación sociológica de los resultados y contextualizar la discusión en Puerto Rico.
+
+Estas fuentes permiten examinar el agotamiento parental, las expectativas sociales relacionadas con el trabajo de cuidados, la romantización del sacrificio y la responsabilidad institucional hacia las futuras generaciones. Asimismo, se incorporó una caricatura de Tommy Siegel como representación cultural y humorística de las contradicciones de la crianza intergeneracional.
+
+Las referencias complementarias no forman parte de la matriz documental original ni fueron sometidas al proceso de codificación temática. Su incorporación responde al interés de ampliar la discusión interpretativa sin modificar los datos recopilados durante las etapas anteriores del proyecto.
+
+Por consiguiente, se mantienen las cinco investigaciones originales como unidades de análisis, las doce variables de la matriz y los ocho valores NA registrados.
+
+## Construcción de la matriz documental
+
+La información extraída de las investigaciones se organizó inicialmente en un archivo denominado `matriz_trauma.csv`. Posteriormente, se incorporaron cuatro variables de codificación temática y se generó el archivo `matriz_trauma_actualizada.csv`.
+
+La matriz permite organizar las características metodológicas de las investigaciones y examinar la presencia documental de las dimensiones psicológica, familiar, social y biológica.
+
+Para la codificación se establecieron tres categorías:
+
+- **1:** dimensión identificada en la investigación.
+- **0:** dimensión no identificada después de revisar la fuente.
+- **NA:** información pendiente de verificación o no aplicable, según la variable correspondiente.
+
+La decisión de conservar los valores NA responde también a lo aprendido durante el curso sobre la importancia de documentar la información faltante. La falta de información no debe confundirse automáticamente con una respuesta negativa.
+
+Por esta razón, se decidió representar visualmente los valores NA, en lugar de eliminarlos o sustituirlos arbitrariamente por ceros.
+
+## Herramientas computacionales
+
+El análisis se realizó mediante RStudio y el lenguaje de programación R. Se utilizaron las herramientas de tidyverse, particularmente readr, dplyr, tidyr y ggplot2, para importar, organizar, transformar y visualizar los datos. También se utilizó knitr para generar tablas y Quarto para integrar el análisis computacional con la redacción académica.
+
+Debido al número reducido de investigaciones y a la heterogeneidad de sus características metodológicas, el análisis se concentra en conteos documentales, estadísticas descriptivas pertinentes y visualizaciones exploratorias. No se realizaron pruebas de inferencia estadística ni modelos predictivos.
+
+### Herramientas utilizadas y sus funciones
+
+Las principales herramientas computacionales utilizadas durante las distintas etapas del JYR Proyecto fueron:
+
+- **R:** lenguaje de programación utilizado para el procesamiento y análisis exploratorio de los datos.
+- **RStudio:** entorno de desarrollo utilizado para organizar los archivos, ejecutar el código y examinar los resultados.
+- **readr:** importación y almacenamiento de los datos en formato CSV.
+- **dplyr:** organización, transformación, clasificación y cálculo de frecuencias y estadísticas descriptivas.
+- **tidyr:** reorganización de la matriz documental para facilitar la comparación temática y el análisis de valores faltantes.
+- **ggplot2:** elaboración de gráficas de barras y una gráfica de calor (*heatmap*), incluyendo la representación visual de los valores NA.
+- **knitr:** generación y presentación de tablas dentro del documento académico.
+- **Quarto:** integración del código, los resultados, las visualizaciones, las citas bibliográficas y la interpretación escrita en un documento reproducible.
+- **BibTeX:** organización de las referencias bibliográficas mediante el archivo `Referencias.bib`.
+
+La integración de estas herramientas permitió desarrollar un proceso de investigación reproducible, documentar las decisiones metodológicas y conservar la distinción entre la información disponible, la información no aplicable y aquella pendiente de verificación.
+
+# Resultados: análisis exploratorio de datos (AED)
+
+## Descripción de los datos
+
+```{r}
+#| label: setup
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(knitr)
+
+datos <- read_csv(
+  "matriz_trauma_actualizada.csv",
+  show_col_types = FALSE
+)
+
+glimpse(datos)
+```
+Los datos utilizados en esta investigación provienen de cinco fuentes académicas publicadas entre 2019 y 2026, seleccionadas por su pertinencia al estudio de la transmisión intergeneracional del trauma [@lee2019transgenerational; @moog2023intergenerational; @torresperez2026intergenerational; @kaufman2023transgenerational; @mangrum2025generational].
+
+La base de datos se construyó mediante la extracción y organización de información secundaria en una matriz documental denominada `matriz_trauma.csv`. Posteriormente, se incorporaron cuatro variables de codificación temática y se guardó la versión ampliada como `matriz_trauma_actualizada.csv`, utilizada para el presente análisis exploratorio. La unidad de análisis corresponde a cada investigación académica y no a los participantes individuales de los estudios.
+
+La matriz documental contiene cinco observaciones y doce variables, de las cuales ocho corresponden a la caracterización inicial de las investigaciones y cuatro a la codificación temática de los mecanismos de transmisión intergeneracional del trauma. Cuatro de las investigaciones son empíricas y una corresponde a una revisión de literatura. Los estudios presentan diferencias en sus tamaños de muestra, poblaciones, contextos geográficos y experiencias adversas examinadas.
+
+El propósito de esta organización es facilitar la comparación de las investigaciones e identificar patrones relacionados con los mecanismos de transmisión intergeneracional del trauma, reconociendo las diferencias metodológicas entre las fuentes seleccionadas.
+
+### Diccionario de variables
+
+| Variable | Tipo | Definición operacional |
+|---|---|---|
+| id_estudio | Nominal | Identificador de cada estudio. |
+| autor | Nominal | Apellido del autor principal. |
+| anio | Cuantitativa discreta | Año de publicación. |
+| muestra | Cuantitativa discreta | Tamaño de muestra reportado. |
+| unidad_muestra | Nominal | Unidad de muestreo del estudio. |
+| tipo_estudio | Nominal | Clasificación de la investigación. |
+| tipo_trauma | Nominal | Experiencia adversa examinada. |
+| contexto | Nominal | Contexto geográfico del estudio. |
+| psicologico | Categórica dicotómica | Identificación de la dimensión psicológica. |
+| familiar | Categórica dicotómica | Identificación de la dimensión familiar. |
+| social | Categórica dicotómica | Identificación de la dimensión social. |
+| biologico | Categórica dicotómica | Identificación de la dimensión biológica o epigenética. |
+
+Las cuatro variables de codificación temática utilizan los valores 1 (dimensión identificada), 0 (dimensión no identificada tras revisar la fuente) y NA (información pendiente de verificación).
+
+
+
+## Estadísticas descriptivas
+
+```{r}
+#| label: estadisticas-descriptivas
+
+datos |>
+  count(tipo_estudio, name = "Cantidad") |>
+  kable(
+    col.names = c("Tipo de investigación", "Cantidad de estudios"),
+    caption = "Distribución de las investigaciones seleccionadas"
+  )
+
+datos |>
+  select(autor, anio, muestra, unidad_muestra) |>
+  kable(
+    col.names = c("Autor", "Año", "Muestra", "Unidad de muestreo"),
+    caption = "Características de las investigaciones seleccionadas"
+  )
+
+datos |>
+  summarise(
+    Estudios = sum(!is.na(muestra)),
+    Mediana = median(muestra, na.rm = TRUE)
+  ) |>
+  kable(
+    caption = "Mediana de los tamaños de muestra registrados"
+  )
+```
+De las cinco investigaciones seleccionadas, cuatro están clasificadas como estudios empíricos y una como revisión de literatura. Esta diversidad metodológica permite incorporar tanto resultados empíricos como aportaciones teóricas relacionadas con los mecanismos de transmisión intergeneracional del trauma.
+
+La mediana de los tamaños de muestra registrados es de 63.5 unidades de muestreo. Sin embargo, las investigaciones presentan diferencias considerables en sus diseños metodológicos y unidades de análisis, por lo que esta medida debe interpretarse únicamente como una característica descriptiva de la matriz documental.
+
+Se decidió prescindir de la media y la desviación estándar debido a la heterogeneidad de las unidades de muestreo. Asimismo, se priorizó la presentación de conteos absolutos en lugar de porcentajes, considerando el número reducido de investigaciones seleccionadas.
+
+Los tamaños de muestra y las clasificaciones metodológicas fueron confirmados mediante el cotejo de las cinco fuentes originales.
+
+## Visualizaciones 
+
+```{r}
+#| label: fig-tipo-estudio
+#| fig-cap: "Distribución de las investigaciones según su tipo."
+
+datos |>
+  count(tipo_estudio) |>
+  ggplot(aes(x = tipo_estudio, y = n, fill = tipo_estudio)) +
+  geom_col(width = 0.55) +
+  geom_text(aes(label = n), vjust = -0.5, size = 5) +
+  scale_fill_manual(values = c("#D99AB5", "#C5B4E3")) +
+  scale_y_continuous(breaks = 0:5, limits = c(0, 5)) +
+  labs(
+    x = "Tipo de investigación",
+    y = "Cantidad de estudios"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "none")
+```
+
+### Comparación de los tamaños de muestra
+
+```{r}
+#| label: fig-muestras
+#| fig-cap: "Tamaños de muestra de las cinco investigaciones seleccionadas."
+#| fig-width: 8
+#| fig-height: 5
+
+ggplot(datos, aes(x = reorder(autor, muestra),
+                  y = muestra, fill = autor)) +
+  geom_col(width = 0.6, na.rm = TRUE) +
+geom_text(
+  data = filter(datos, !is.na(muestra)),
+  aes(label = muestra),
+  hjust = -0.2
+) +
+geom_label(
+  data = filter(datos, is.na(muestra)),
+  aes(y = 1, label = "NA - No aplica"),
+  fill = "#EBCB83",
+  color = "#493C20",
+  hjust = 0
+) +
+  scale_y_log10(
+    expand = expansion(mult = c(0, 0.3))
+  ) +
+  scale_fill_manual(values = c(
+    "Lee" = "#E9A3BC",
+    "Mangrum" = "#B6A0D8",
+    "Moog" = "#92B8D8",
+    "Torres-Pérez" = "#9CC9B0",
+    "Kaufman" = "#EBCB83"
+  )) +
+  coord_flip() +
+  labs(
+    title = "Tamaños de muestra por investigación",
+    subtitle = "JYR Proyecto",
+    x = "Autor",
+    y = "Tamaño de muestra (escala logarítmica)",
+    caption = "Fuente: elaboración propia. NA = No aplica."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+La figura presenta los tamaños de muestra registrados en las cuatro investigaciones clasificadas como empíricas. Se utiliza una escala logarítmica para facilitar la visualización de las diferencias entre los tamaños de muestra. Estas diferencias no deben interpretarse como indicadores de la calidad de las investigaciones, puesto que sus diseños metodológicos y unidades de muestreo son distintos.
+
+Se conserva visualmente el valor NA correspondiente a Kaufman et al. (2023), debido a que se trata de una revisión de literatura sin un tamaño de muestra directamente comparable. Esta decisión permite documentar la participación de las cinco investigaciones dentro de la matriz, sin confundir la información no aplicable con un valor de cero.
+
+Los tamaños de muestra registrados fueron confirmados mediante el cotejo de las cinco fuentes originales.
+
+## Relaciones entre variables 
+Debido a la naturaleza documental de los datos recopilados, el análisis de las relaciones entre variables se realizará mediante una comparación temática de las cinco investigaciones seleccionadas.
+
+Se considerarán cuatro dimensiones principales de la transmisión intergeneracional del trauma: psicológica, familiar, social y biológica o epigenética. Estas dimensiones permitirán identificar coincidencias y diferencias entre las investigaciones.
+
+No se realizarán correlaciones estadísticas ni pruebas de significación debido al número reducido de observaciones, la heterogeneidad metodológica y las diferencias entre las unidades de muestreo.
+
+### Codificación de los mecanismos de transmisión
+
+```{r}
+#| label: codificacion-tematica
+
+datos |>
+  select(autor, psicologico, familiar, social, biologico) |>
+  kable()
+```
+
+La codificación temática utiliza el valor 1 para identificar las dimensiones abordadas en las investigaciones, ya sea mediante resultados empíricos o discusiones teóricas. El valor 0 corresponde a una dimensión no identificada después de revisar la fuente, mientras que NA representa información pendiente de verificación. La identificación de una dimensión no implica necesariamente que el mecanismo de transmisión haya sido medido directamente o demostrado causalmente.
+
+### Visualización de los mecanismos de transmisión
+
+```{r}
+#| label: fig-mecanismos
+#| fig-cap: "Comparación temática de los mecanismos de transmisión intergeneracional."
+#| fig-width: 8
+#| fig-height: 5
+
+datos |>
+  pivot_longer(
+    cols = c(psicologico, familiar, social, biologico),
+    names_to = "mecanismo",
+    values_to = "codigo"
+  ) |>
+  mutate(
+    estado = case_when(
+      codigo == 1 ~ "Identificado",
+      codigo == 0 ~ "No identificado",
+      TRUE ~ "Pendiente de verificar"
+    )
+  ) |>
+  ggplot(aes(x = mecanismo, y = autor, fill = estado)) +
+  geom_tile(color = "white", linewidth = 1.5) +
+  geom_text(aes(label = ifelse(is.na(codigo), "NA", codigo))) +
+  scale_fill_manual(values = c(
+    "Identificado" = "#9CC9B0",
+    "No identificado" = "#E9A3BC",
+    "Pendiente de verificar" = "#EBCB83"
+  )) +
+  labs(
+    title = "Mecanismos de transmisión intergeneracional",
+    subtitle = "JYR Proyecto",
+    x = "Mecanismo",
+    y = "Autor",
+    fill = "Codificación",
+    caption = "Fuente: elaboración propia."
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+La gráfica de calor permite visualizar las coincidencias y diferencias temáticas entre las cinco investigaciones seleccionadas. Según la codificación preliminar, la dimensión psicológica aparece en las cinco investigaciones, mientras que las dimensiones familiar, social y biológica se han identificado en tres estudios cada una.
+
+Estos resultados preliminares permiten reconocer el carácter multidimensional de la transmisión intergeneracional del trauma. Los mecanismos psicológicos, familiares, sociales y biológicos no necesariamente operan de manera independiente, sino que pueden interactuar entre sí.
+
+Los valores identificados como NA representan información pendiente de verificar y no deben interpretarse como ausencia del mecanismo. Asimismo, la identificación de una dimensión temática no implica necesariamente que se haya demostrado una relación causal.
+
+## Valores atípicos y datos faltantes
+```{r}
+#| label: valores-atipicos
+
+datos |>
+  summarise(across(everything(), ~ sum(is.na(.)))) |>
+  pivot_longer(
+    cols = everything(),
+    names_to = "Variable",
+    values_to = "Valores_NA"
+  ) |>
+  kable(caption = "Valores faltantes por variable")
+
+sum(is.na(datos))
+```
+El análisis exploratorio permitió identificar ocho valores NA en la matriz documental, compuesta por cinco observaciones y doce variables, para un total de 60 celdas. Se prioriza la presentación de conteos absolutos debido al tamaño reducido de la matriz.
+
+Los valores NA se clasifican en tres situaciones:
+
+- **Datos no aplicables:** Kaufman et al. (2023) corresponde a una revisión de literatura, por lo que no presenta un tamaño de muestra propio.
+- **Información contextual pendiente:** el contexto geográfico de Mangrum (2025) todavía requiere verificación.
+- **Codificación temática pendiente:** seis valores corresponden a mecanismos familiares, sociales y biológicos cuya clasificación requiere una revisión adicional de las fuentes.
+
+En cuanto a los valores atípicos, la investigación de Moog et al. (2023) presenta un tamaño de muestra considerablemente superior al de las demás investigaciones, con 4,337 díadas madre-hijo. Esta diferencia no constituye un error de registro, sino que responde a las características metodológicas del estudio.
+
+Se decidió conservar este valor extremo y utilizar una escala logarítmica para facilitar su representación gráfica. Tampoco se eliminarán las observaciones con valores NA ni se sustituirán estos por ceros, debido a que dicha transformación podría distorsionar la interpretación de los resultados.
+
+Se conservarán las cinco investigaciones en la matriz documental, respetando sus diferencias metodológicas y reconociendo las limitaciones de la información disponible.
+
+### Análisis de sensibilidad de los valores NA
+
+La conservación de los valores NA constituye una decisión metodológica intencional. Durante el desarrollo de esta investigación y a partir de lo aprendido en clase sobre el manejo de datos faltantes, consideré importante distinguir entre la ausencia de información y la ausencia de un mecanismo de transmisión. Si los seis NA correspondientes a la codificación temática se sustituyeran hipotéticamente por ceros, la cantidad de mecanismos identificados permanecería igual, pero cambiaría la interpretación de la información pendiente de verificar. La dimensión psicológica continuaría identificada en las cinco investigaciones, mientras que las dimensiones familiar, social y biológica permanecerían identificadas en tres investigaciones cada una.
+
+Sin embargo, sustituir estos valores por ceros sin una justificación documental implicaría asumir que determinadas dimensiones no fueron identificadas, cuando todavía existe incertidumbre respecto a su clasificación. Por esta razón, decidí conservar los NA como parte de la transparencia metodológica de la investigación. La información faltante también permite reflexionar sobre los límites de la documentación disponible, aunque no constituye por sí misma evidencia de la ausencia de un mecanismo.
+
+# Discusión
+
+## Interpretación de los resultados
+
+El análisis documental del proyecto permitió organizar y comparar cinco investigaciones académicas publicadas entre 2019 y 2026, relacionadas con la transmisión intergeneracional del trauma y sus posibles efectos sobre la salud mental de los descendientes.
+
+La codificación temática preliminar permitió identificar la dimensión psicológica en las cinco investigaciones, mientras que las dimensiones familiar, social y biológica se identificaron en tres investigaciones cada una. Estos resultados describen la presencia temática de las dimensiones dentro de las fuentes seleccionadas y no representan la prevalencia de los mecanismos en una población determinada.
+
+La adversidad constituye un elemento central para comprender la relación entre las cuatro dimensiones examinadas. Las experiencias adversas no necesariamente permanecen circunscritas al individuo que las experimenta, sino que pueden repercutir en las relaciones familiares, las prácticas de crianza y las condiciones en las que se desarrollan las generaciones posteriores.
+
+## Aportación desde una perspectiva sociológica
+
+Aunque gran parte de las investigaciones seleccionadas procede de disciplinas como la psicología y la psiquiatría, la perspectiva sociológica permite ampliar el análisis más allá de las manifestaciones individuales del trauma. Resulta pertinente examinar las condiciones históricas, políticas, económicas y culturales que producen situaciones de adversidad, así como las expectativas sociales que recaen sobre quienes las experimentan.
+
+Mi interés inicial por las descendencias de las denominadas *comfort women*, víctimas de la esclavitud sexual militar japonesa durante la Segunda Guerra Mundial, surgió de la inquietud por conocer qué sucedió con estas mujeres y sus descendientes después de haber sido sometidas a condiciones impuestas por estructuras militares y gubernamentales. Me interesaba comprender qué consecuencias permanecieron después del conflicto y cómo estas experiencias pudieron repercutir en la vida de las generaciones posteriores.
+
+En la era de la información existe una mayor posibilidad de visibilizar las experiencias adversas que atraviesan tanto los progenitores como sus descendientes. Esta visibilidad permite cuestionar determinadas expectativas sociales que históricamente han normalizado el sacrificio y el sufrimiento dentro de las responsabilidades familiares.
+
+En Puerto Rico, al igual que en otros contextos sociales, considero pertinente cuestionar la romantización de la figura de la "mujer guerrera". Aunque esta expresión puede representar fortaleza y reconocimiento, también puede contribuir a normalizar condiciones de adversidad que deberían atenderse colectivamente. Esta reflexión no se limita exclusivamente a las mujeres, sino que incluye a los padres, madres y cuidadores cuyo esfuerzo puede permanecer invisibilizado.
+
+Asumir la responsabilidad de criar a otra persona no debería equivaler a aceptar el sufrimiento como una condición inherente a la crianza. Existe una contradicción cuando se exige a los progenitores construir un mundo mejor para sus descendientes sin proporcionarles necesariamente los recursos materiales, emocionales e institucionales para hacerlo.
+
+### Las contradicciones de la crianza intergeneracional
+
+Esta contradicción también puede observarse en las expresiones humorísticas de la cultura contemporánea. Una caricatura de Tommy Siegel [@siegelCandyHearts] representa a dos progenitores que manifiestan su intención de no perjudicar a su descendiente de la misma manera en que sus propios padres los perjudicaron. Sin embargo, el descendiente representa irónicamente una nueva forma de afectación emocional.
+
+![Representación humorística de las contradicciones de la crianza intergeneracional. Caricatura atribuida a Tommy Siegel.](tommy_siegel_crianza.webp){#fig-crianza width=65%}
+
+Me llamó la atención esta representación porque, mediante el sentido del humor, confronta una realidad que merece consideración respecto a nuestras futuras generaciones. La conciencia sobre los errores de generaciones anteriores no garantiza necesariamente la interrupción de los ciclos de adversidad. Incluso cuando existe la intención de transformar las prácticas de crianza, pueden surgir nuevas dificultades relacionadas con las exigencias y contradicciones de la sociedad contemporánea.
+
+Esta reflexión dialoga con la investigación de @roskam2021parental, quienes examinaron el agotamiento parental en 17,409 progenitores de 42 países e identificaron una asociación entre el individualismo cultural y mayores niveles de agotamiento parental. Estos hallazgos permiten ampliar la discusión sobre la crianza, reconociendo que el bienestar de los progenitores y sus descendientes no depende exclusivamente de las decisiones individuales, sino también del contexto sociocultural.
+
+No basta con exigir que cada generación sea mejor que la anterior si no se transforman también las condiciones sociales bajo las cuales se desarrolla. La responsabilidad hacia las futuras generaciones no debería recaer exclusivamente sobre los progenitores, sino constituir una responsabilidad colectiva.
+
+### La romantización del sacrificio y la responsabilidad institucional
+
+En Puerto Rico, considero pertinente cuestionar la romantización de la figura de la "mujer guerrera", particularmente cuando el reconocimiento de su fortaleza termina desplazando la atención de las condiciones que producen su sufrimiento. Esta reflexión encuentra una fundamentación complementaria en el informe *Políticas públicas y el trabajo de cuidados en Puerto Rico*, en el cual se señala:
+
+> La mayoría de las personas que se dedican al trabajo de cuidados remunerado son mujeres en condiciones de vulnerabilidad, lo hacen en la economía informal fuera del alcance de las normas mínimas de empleo o de la seguridad y salud ocupacional. [@gonzalez2023cuidados, p. 11]
+
+Esta realidad permite cuestionar la romantización del sacrificio cuando el reconocimiento social del trabajo de cuidados no se traduce necesariamente en condiciones laborales dignas, seguridad económica ni protección institucional para quienes lo desempeñan. El articulo examina las responsabilidades del cuidado y las expectativas sociales relacionadas con su distribución.
+
+Sin embargo, considero que esta problemática no se limita exclusivamente a las mujeres ni a las relaciones familiares. También la observo en los profesores y las maestras, quienes tienen una responsabilidad significativa en la formación de nuestras futuras generaciones. La vocación profesional, al igual que el amor familiar, no debería utilizarse para justificar la sobrecarga de responsabilidades ni la insuficiencia de recursos.
+
+Existe una contradicción cuando se exige a la juventud una mayor participación social, preparación académica y responsabilidad hacia el futuro, mientras se reducen o debilitan algunos de los espacios institucionales destinados a su formación.
+
+El informe de @rubiano2020schools documenta el cierre de 673 escuelas públicas en Puerto Rico durante un periodo de once años, así como sus consecuencias para las familias y las comunidades. Estos cierres permiten cuestionar las prioridades institucionales respecto al bienestar y al desarrollo de las generaciones futuras.
+
+La inversión en la juventud no debería interpretarse exclusivamente como un gasto económico, sino como una responsabilidad intergeneracional. Tanto los progenitores como los docentes necesitan condiciones adecuadas para desempeñar sus responsabilidades sin que el agotamiento y el sacrificio se conviertan en características normalizadas de sus funciones.
+
+Si aspiramos a interrumpir los ciclos de transmisión intergeneracional del trauma, considero igualmente necesario cuestionar las condiciones institucionales que pueden generar nuevas adversidades. No basta con exigir resiliencia a las personas si no existe un compromiso colectivo con la transformación de las circunstancias que hacen necesaria esa resiliencia.
+
+## Adversidad, reproducción y sostenibilidad social
+
+Desde esta perspectiva, también resulta pertinente reflexionar sobre las transformaciones demográficas contemporáneas. El reconocimiento de las adversidades experimentadas por generaciones anteriores podría contribuir a que las generaciones actuales cuestionen las condiciones bajo las cuales desean asumir responsabilidades reproductivas y familiares.
+
+El crecimiento demográfico no debería valorarse exclusivamente por su contribución a los intereses económicos o políticos. El crecimiento por el crecimiento mismo, sin considerar sus consecuencias sobre el bienestar colectivo, puede compararse metafóricamente con un proceso de crecimiento descontrolado.
+
+Promover la reproducción humana únicamente en función de los márgenes de beneficio económico, sin garantizar las condiciones materiales, educativas, sociales e institucionales necesarias para el desarrollo de las futuras generaciones, plantea una contradicción en términos de sostenibilidad social. Esta contradicción adquiere particular relevancia en Puerto Rico, donde el cierre de escuelas públicas y sus consecuencias para las familias y las comunidades permiten cuestionar la correspondencia entre las expectativas depositadas sobre las nuevas generaciones y los recursos institucionales destinados a su formación [@rubiano2020schools].
+
+La responsabilidad hacia las futuras generaciones implica considerar no solamente su existencia, sino también las condiciones en las que vivirán, los recursos a los que tendrán acceso y las experiencias adversas que podrían prevenirse. Exigir a los progenitores y docentes la formación de generaciones capaces de construir una sociedad mejor, mientras se debilitan los espacios y recursos necesarios para su desarrollo, evidencia una tensión entre las expectativas sociales y la responsabilidad institucional.
+
+Estas reflexiones constituyen una aportación interpretativa de carácter sociológico y no un resultado estadístico derivado de las cinco investigaciones seleccionadas. La posible relación entre el reconocimiento de la adversidad, las decisiones reproductivas y las transformaciones demográficas representa una línea de investigación que podría desarrollarse posteriormente.
+
+# Síntesis metodológica y reproducibilidad
+
+La investigación se desarrolló mediante un enfoque documental, exploratorio y predominantemente inductivo, utilizando datos secundarios procedentes de cinco investigaciones académicas sobre la transmisión intergeneracional del trauma.
+
+Para la organización, el procesamiento y el análisis de los datos se utilizó el lenguaje de programación R mediante el entorno de desarrollo RStudio y el sistema de publicación científica Quarto.
+
+Las principales herramientas utilizadas fueron:
+
+- **readr:** importación y almacenamiento de los datos en formato CSV.
+- **dplyr:** organización, transformación, clasificación y cálculo de frecuencias y proporciones.
+- **tidyr:** reorganización de la matriz documental para facilitar la comparación temática.
+- **ggplot2:** elaboración de gráficos de barras y una gráfica de calor (*heatmap*).
+- **knitr:** presentación de tablas dentro del documento académico.
+- **Quarto:** integración del código, los resultados, las visualizaciones y la interpretación escrita en un documento reproducible.
+
+La matriz documental comenzó con ocho variables y posteriormente se incorporaron cuatro variables adicionales correspondientes a las dimensiones psicológica, familiar, social y biológica de la transmisión intergeneracional del trauma.
+
+Para la codificación temática preliminar se utilizaron los siguientes criterios:
+
+- **1:** dimensión temática identificada en la investigación.
+- **0:** dimensión temática no identificada después de revisar la fuente.
+- **NA:** información pendiente de verificar o no aplicable, según la variable.
+
+Se conservaron las cinco investigaciones, incluyendo aquellas que presentan valores NA. No se realizaron imputaciones de datos ni se eliminaron observaciones por sus diferencias metodológicas.
+
+El análisis se limitó a procedimientos descriptivos y comparaciones temáticas. No se realizaron pruebas de significación estadística, correlaciones ni modelos de regresión, debido al número reducido de observaciones y a la heterogeneidad de las investigaciones seleccionadas.
+
+Esta metodología permite identificar patrones preliminares, reconocer las limitaciones de la evidencia disponible y orientar las próximas etapas del proyecto de investigación.
+
+## Cotejo de las fuentes originales
+
+Durante la elaboración del artículo final se realizó un cotejo documental de las cinco investigaciones seleccionadas. Se verificaron los tamaños de muestra, las unidades de análisis y los diseños metodológicos registrados en la matriz.
+
+La revisión permitió confirmar los tamaños de muestra de Lee (6), Moog (4,337), Torres-Pérez (38) y Mangrum (89), así como el carácter de revisión bibliográfica de la investigación de Kaufman, para la cual no corresponde registrar un tamaño de muestra propio.
+
+Asimismo, se reconoció que algunas dimensiones inicialmente registradas como NA podrían ser objeto de una recodificación temática posterior. Se decidió conservar la matriz original para mantener la trazabilidad del proceso investigativo y distinguir entre la codificación inicial y las observaciones surgidas durante el cotejo final.
+
+La identificación de una dimensión dentro de una investigación no implica necesariamente que esta haya sido medida directamente, puesto que también puede estar presente en su fundamentación teórica o discusión.
+
+# Limitaciones de la investigación
+
+La presente investigación posee un alcance documental y exploratorio. La selección intencional de cinco investigaciones académicas limita la posibilidad de generalizar los resultados a otras poblaciones, contextos históricos o investigaciones relacionadas con la transmisión intergeneracional del trauma.
+
+La heterogeneidad de los diseños metodológicos, los tamaños de muestra y las unidades de análisis también limita la comparación estadística entre las fuentes. Por esta razón, los resultados se interpretan como frecuencias documentales y no como estimaciones de prevalencia, probabilidades o relaciones causales.
+
+Otra limitación corresponde a los ocho valores NA registrados en la matriz documental. Aunque su conservación permite distinguir entre la información faltante y la ausencia de un mecanismo, también evidencia la necesidad de continuar revisando las fuentes originales y verificando la codificación temática.
+
+Las fuentes complementarias incorporadas durante la elaboración del artículo final permiten ampliar la discusión sociológica, particularmente en el contexto puertorriqueño. Sin embargo, estas no constituyen observaciones adicionales de la matriz ni permiten establecer relaciones causales entre el agotamiento parental, los cierres escolares, las transformaciones demográficas y la transmisión intergeneracional del trauma.
+
+# Conclusiones
+
+El desarrollo de esta investigación permitió examinar la transmisión intergeneracional del trauma como un fenómeno multidimensional en el que pueden intervenir factores psicológicos, familiares, sociales y biológicos.
+
+La dimensión psicológica se identificó en las cinco investigaciones seleccionadas, mientras que las dimensiones familiar, social y biológica se identificaron en tres investigaciones cada una. Estos resultados permiten reconocer la diversidad de mecanismos abordados en la literatura seleccionada, sin establecer que una dimensión posea mayor importancia causal que las demás.
+
+Desde una perspectiva sociológica, considero que la adversidad no debe comprenderse exclusivamente como una experiencia individual. Las condiciones históricas, económicas, políticas e institucionales también intervienen en las circunstancias bajo las cuales las personas desarrollan sus relaciones familiares y asumen responsabilidades hacia las generaciones posteriores.
+
+El contexto puertorriqueño permitió ampliar esta reflexión hacia la romantización del sacrificio, el trabajo invisible de los cuidados y la responsabilidad institucional en la formación de la juventud. Tanto los progenitores como los docentes desempeñan funciones fundamentales para el desarrollo de las futuras generaciones, por lo que resulta pertinente cuestionar las condiciones bajo las cuales ejercen estas responsabilidades.
+
+No deberíamos confundir la capacidad de resistir la adversidad con la existencia de condiciones adecuadas para vivir. Celebrar la resiliencia de una generación no sustituye la responsabilidad colectiva de prevenir el sufrimiento de la siguiente.
+
+En cuanto al aprendizaje computacional, la utilización de RStudio y Quarto permitió transformar una inquietud investigativa en una matriz documental organizada, desarrollar visualizaciones y reconocer la importancia de distinguir entre los datos disponibles y aquellos que permanecen pendientes de verificación. La conservación de los valores NA constituye una de las decisiones metodológicas más significativas de este proceso.
+
+Finalmente, esta investigación abre la posibilidad de examinar en futuros estudios la relación entre las experiencias adversas, el agotamiento de los cuidadores, las decisiones reproductivas, las condiciones educativas y las transformaciones demográficas en Puerto Rico.
+
+La responsabilidad hacia las futuras generaciones no debería limitarse a garantizar su existencia, sino también a construir condiciones sociales que les permitan desarrollarse sin tener que reproducir necesariamente las adversidades de quienes las precedieron.
+
+---
+
+# Declaración de uso de MEL {.unnumbered}
+
+**Herramienta utilizada:** ChatGPT (OpenAI).
+
+**Propósito:** Se utilizó como herramienta de apoyo en la organización de la matriz documental, la identificación y corrección de errores de código, el manejo de valores faltantes, la elaboración de tablas y visualizaciones mediante ggplot2, la codificación temática preliminar y la organización y redacción de las secciones del documento en Quarto.
+
+**Evaluación crítica:** Ejecuté los bloques de código en RStudio y examiné los resultados obtenidos. Mantuve las funciones de programación que permitieron organizar, transformar y visualizar los datos. Modifiqué la presentación de las gráficas, los colores, las etiquetas y el tratamiento de los valores NA. Decidí conservar las cinco referencias académicas dentro de la matriz documental, incluyendo aquellas con información no aplicable o pendiente de verificación. La codificación temática y las interpretaciones preliminares requieren una revisión adicional mediante la consulta de las investigaciones originales.
+
+**Archivos y secciones impactadas:** `JYRarticulo_investigacion.qmd`, cotejo documental, `Referencias.bib`.
+
+---
+
+::: {#refs}
+:::
